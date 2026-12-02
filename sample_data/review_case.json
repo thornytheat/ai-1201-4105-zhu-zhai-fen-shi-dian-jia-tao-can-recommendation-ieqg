@@ -1,0 +1,332 @@
+{
+  "title": "旧建议单复核演练：越权拒办、预算闸门、并发唯一、换版省钱与住户确认",
+  "initial": {
+    "base": 0,
+    "operation_id": "review-initial-catalog",
+    "settings": {
+      "converted_error": 5,
+      "default_profile": "basic",
+      "estimate_handoff_directory": {
+        "default": {
+          "action": "Review the held records before proceeding.",
+          "team": "Metering Desk"
+        }
+      },
+      "estimate_unit": "CNY",
+      "expense_input": "observation",
+      "fallback_error": 12,
+      "fallback_feature": 32,
+      "feature_migrations": {
+        "1": {
+          "multiplier": 0.5,
+          "target": 2
+        }
+      },
+      "feature_schema": 2,
+      "feature_unit": "kWh",
+      "interval_profiles": [
+        "interval"
+      ],
+      "maximum_sample_age": 900,
+      "measurement_units": [
+        "kwh",
+        "wh"
+      ],
+      "meter_coverage": [
+        "smart",
+        "analog"
+      ],
+      "meter_daily_demand_aliases": {
+        "night tariff": "time of use",
+        "off peak": "time of use",
+        "tou": "time of use"
+      },
+      "meter_default": "smart",
+      "minimum_coverage": 0.5,
+      "native_error": 2,
+      "plan_change_sources": [
+        "field-log",
+        "publisher-register"
+      ],
+      "plan_change_stations": [
+        "meter_choice-office",
+        "meter_choice-satellite"
+      ],
+      "recall_limit": 100
+    },
+    "upsert": [
+      {
+        "account_review_days": 4.0,
+        "allows_switch": true,
+        "area": "smart",
+        "commitment_days": 60,
+        "contract_capacity": 120,
+        "daily_offpeak_hours": 8.0,
+        "default_walk_m": 145,
+        "demand_band_kw": 16.0,
+        "fixed_fee": 6,
+        "id": "evening-shift",
+        "location": [125, 35],
+        "meter_offer_facets": [
+          "time of use",
+          "accessible",
+          "walk-up"
+        ],
+        "meter_offer_group": "central-series",
+        "meter_offer_live_from": 1796013600,
+        "meter_offer_live_until": 1796121600,
+        "meter_offer_publisher": "operations",
+        "meter_offer_terms": [
+          "time of use",
+          "tou"
+        ],
+        "night_share_pct": 50.0,
+        "plan_change_batch": "readings-1",
+        "plan_change_updated_at": 1796099930,
+        "price_notice": "field-log",
+        "requires_interval_meter": true,
+        "residential": true,
+        "samples": [
+          {
+            "at": 1796099800,
+            "received_at": 1796099802,
+            "schema": 2,
+            "value": 20
+          },
+          {
+            "at": 1796099880,
+            "received_at": 1796099882,
+            "schema": 2,
+            "value": 20
+          }
+        ],
+        "service_contract": "meter_choice-office",
+        "supported_profiles": [
+          "basic",
+          "interval"
+        ],
+        "tariff_caption": "Time Of Use · 傍晚夜用档（原单档位）",
+        "tariff_state": "open",
+        "usage_fee": 0.36
+      }
+    ]
+  },
+  "version_change": {
+    "base": 1,
+    "operation_id": "review-catalog-version-2",
+    "upsert": [
+      {
+        "account_review_days": 3.2,
+        "allows_switch": true,
+        "area": "smart",
+        "commitment_days": 30,
+        "contract_capacity": 120,
+        "daily_offpeak_hours": 9.5,
+        "default_walk_m": 120,
+        "demand_band_kw": 15.0,
+        "fixed_fee": 5,
+        "id": "night-owl-saver",
+        "location": [130, 40],
+        "meter_offer_facets": [
+          "time of use",
+          "accessible",
+          "walk-up"
+        ],
+        "meter_offer_group": "new-saver-series",
+        "meter_offer_live_from": 1796013600,
+        "meter_offer_live_until": 1796121600,
+        "meter_offer_publisher": "operations",
+        "meter_offer_terms": [
+          "time of use",
+          "tou"
+        ],
+        "night_share_pct": 58.0,
+        "plan_change_batch": "readings-4",
+        "plan_change_updated_at": 1796099900,
+        "price_notice": "publisher-register",
+        "requires_interval_meter": false,
+        "residential": true,
+        "samples": [
+          {
+            "at": 1796099800,
+            "received_at": 1796099802,
+            "schema": 2,
+            "value": 20
+          },
+          {
+            "at": 1796099880,
+            "received_at": 1796099882,
+            "schema": 2,
+            "value": 20
+          }
+        ],
+        "service_contract": "meter_choice-office",
+        "supported_profiles": [
+          "basic",
+          "interval"
+        ],
+        "tariff_caption": "Time Of Use · 夜猫省钱档（换版新档）",
+        "tariff_state": "open",
+        "usage_fee": 0.18
+      }
+    ]
+  },
+  "slips": [
+    {
+      "as": "advisor-lin",
+      "body": {
+        "request_id": "register-slip-lin-ok",
+        "slip_id": "ADV-LIN-001",
+        "plan": "evening-shift",
+        "row_version": 1,
+        "budget": "20.00",
+        "query": "tou",
+        "options": {
+          "meter": "smart",
+          "profile": "interval"
+        },
+        "at": 1796099800,
+        "issued_at": 1796099800,
+        "resident_id": "household-7",
+        "estimate": {
+          "low": "12.48",
+          "typical": "13.20",
+          "high": "13.92",
+          "unit": "CNY"
+        }
+      }
+    },
+    {
+      "as": "advisor-lin",
+      "body": {
+        "request_id": "register-slip-lin-tight",
+        "slip_id": "ADV-LIN-TIGHT",
+        "plan": "evening-shift",
+        "row_version": 1,
+        "budget": "13.00",
+        "query": "tou",
+        "options": {
+          "meter": "smart",
+          "profile": "interval"
+        },
+        "at": 1796099800,
+        "issued_at": 1796099800,
+        "resident_id": "household-12",
+        "estimate": {
+          "low": "12.48",
+          "typical": "13.20",
+          "high": "13.92",
+          "unit": "CNY"
+        }
+      }
+    },
+    {
+      "as": "advisor-chen",
+      "body": {
+        "request_id": "register-slip-chen-001",
+        "slip_id": "ADV-CHEN-001",
+        "plan": "evening-shift",
+        "row_version": 1,
+        "budget": "20.00",
+        "query": "tou",
+        "options": {
+          "meter": "smart",
+          "profile": "interval"
+        },
+        "at": 1796099800,
+        "issued_at": 1796099800,
+        "resident_id": "household-21",
+        "estimate": {
+          "low": "12.48",
+          "typical": "13.20",
+          "high": "13.92",
+          "unit": "CNY"
+        }
+      }
+    }
+  ],
+  "cases": [
+    {
+      "name": "lin-default-review-endorses-original",
+      "as": "advisor-lin",
+      "command": "review",
+      "body": {
+        "request_id": "case-review-lin-ok",
+        "slip_id": "ADV-LIN-001",
+        "at": 1796100100
+      }
+    },
+    {
+      "name": "chen-borrows-lin-slip-denied",
+      "as": "advisor-chen",
+      "command": "review",
+      "expect_error": "slip-handler-mismatch",
+      "body": {
+        "request_id": "case-chen-borrow",
+        "slip_id": "ADV-LIN-001",
+        "at": 1796100100
+      }
+    },
+    {
+      "name": "lin-tight-budget-blocks-tier",
+      "as": "advisor-lin",
+      "command": "review",
+      "body": {
+        "request_id": "case-review-lin-tight",
+        "slip_id": "ADV-LIN-TIGHT",
+        "at": 1796100100
+      }
+    },
+    {
+      "name": "lin-reissue-awaits-resident-confirmation",
+      "as": "advisor-lin",
+      "command": "review",
+      "body": {
+        "request_id": "case-lin-reissue",
+        "slip_id": "ADV-LIN-001",
+        "at": 1796100200,
+        "action": "reissue"
+      }
+    },
+    {
+      "name": "chen-cannot-confirm-lin-reissue",
+      "as": "advisor-chen",
+      "command": "confirm",
+      "expect_error": "slip-handler-mismatch",
+      "body": {
+        "request_id": "case-chen-confirm",
+        "slip_id": "ADV-LIN-001-R1",
+        "at": 1796100300,
+        "resident_confirmed": true,
+        "resident_id": "household-7",
+        "channel": "counter"
+      }
+    },
+    {
+      "name": "lin-confirms-reissue-effective",
+      "as": "advisor-lin",
+      "command": "confirm",
+      "body": {
+        "request_id": "case-lin-confirm",
+        "slip_id": "ADV-LIN-001-R1",
+        "at": 1796100300,
+        "resident_confirmed": true,
+        "resident_id": "household-7",
+        "channel": "counter"
+      }
+    },
+    {
+      "name": "lin-repeat-confirmation-stays-effective",
+      "as": "advisor-lin",
+      "command": "confirm",
+      "body": {
+        "request_id": "case-lin-confirm-again",
+        "slip_id": "ADV-LIN-001-R1",
+        "at": 1796100305,
+        "resident_confirmed": true,
+        "resident_id": "household-7",
+        "channel": "counter"
+      }
+    }
+  ]
+}

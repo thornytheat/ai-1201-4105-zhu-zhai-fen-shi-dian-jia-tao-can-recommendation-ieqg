@@ -7,7 +7,16 @@ from urllib.parse import urlparse
 from secrets import compare_digest
 
 from .contracts import MeterOfferReader, Rejected, decode, encode, identifier, words
-from .portal import TARIFF_LOOKUP, TARIFF_EXPOSURE_ENABLED
+from .portal import (
+    TARIFF_LOOKUP,
+    TARIFF_EXPOSURE_ENABLED,
+    ADVICE_SLIP_PATH,
+    ADVICE_REVIEW_PATH,
+    ADVICE_CONFIRM_PATH,
+    ADVICE_REVIEW_ALIASES,
+    ADVICE_CONFIRM_ALIASES,
+    ADVICE_SLIP_ALIASES,
+)
 
 TARIFF_PUBLISH, TARIFF_REVERT, EXPOSURE_PATH = '/api/releases', '/api/rollbacks', '/api/exposures'
 
@@ -50,7 +59,8 @@ def routes():
     writer = [TARIFF_PUBLISH, TARIFF_REVERT]
     if TARIFF_EXPOSURE_ENABLED:
         writer += [EXPOSURE_PATH]
-    return {'GET': ['/healthz', '/routes'], 'POST': [TARIFF_LOOKUP, *writer]}
+    advice = [ADVICE_SLIP_PATH, ADVICE_REVIEW_PATH, ADVICE_CONFIRM_PATH]
+    return {'GET': ['/healthz', '/routes'], 'POST': [TARIFF_LOOKUP, *advice, *writer]}
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -115,6 +125,18 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_POST(self):
         actions = {TARIFF_LOOKUP: lambda reader: self.engine.search(self.tariff_request_body(), reader)}
+        advice_actions = {
+            ADVICE_SLIP_PATH: lambda reader: self.engine.register_advice_slip(self.tariff_request_body(), reader),
+            ADVICE_REVIEW_PATH: lambda reader: self.engine.review_advice(self.tariff_request_body(), reader),
+            ADVICE_CONFIRM_PATH: lambda reader: self.engine.confirm_advice_reissue(self.tariff_request_body(), reader),
+        }
+        for alias in ADVICE_SLIP_ALIASES:
+            advice_actions[alias] = advice_actions[ADVICE_SLIP_PATH]
+        for alias in ADVICE_REVIEW_ALIASES:
+            advice_actions[alias] = advice_actions[ADVICE_REVIEW_PATH]
+        for alias in ADVICE_CONFIRM_ALIASES:
+            advice_actions[alias] = advice_actions[ADVICE_CONFIRM_PATH]
+        actions.update(advice_actions)
         mutations = {TARIFF_PUBLISH: self.engine.tariff_registry.publish, TARIFF_REVERT: self.engine.tariff_registry.rollback}
         if TARIFF_EXPOSURE_ENABLED:
             mutations[EXPOSURE_PATH] = self.engine.tariff_registry.exposure

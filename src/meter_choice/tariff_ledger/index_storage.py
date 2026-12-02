@@ -10,7 +10,8 @@ from ..contracts import MeterOfferEdition, decode, encode, Rejected
 
 def new_book():
     return {'head': 0, 'releases': {'0': {'rules': {}, 'records': {}}},
-            'latest': {}, 'retired': [], 'amendments': {}, 'receipts': {}}
+            'latest': {}, 'retired': [], 'amendments': {}, 'receipts': {},
+            'advice_slips': {}, 'advice_reviews': {}}
 
 
 class CatalogFile:
