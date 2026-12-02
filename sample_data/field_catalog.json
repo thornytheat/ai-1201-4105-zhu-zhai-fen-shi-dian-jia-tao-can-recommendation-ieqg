@@ -1,0 +1,668 @@
+{
+  "demo_roles": [
+    "public"
+  ],
+  "expected": {
+    "degraded": "estimate-issued",
+    "normal": "estimate-issued",
+    "recovered": "estimate-issued"
+  },
+  "incident": {
+    "base": 1,
+    "operation_id": "feed-incident",
+    "remove": [],
+    "upsert": [
+      {
+        "account_review_days": 4.0,
+        "allows_switch": true,
+        "area": "smart",
+        "commitment_days": 60,
+        "contract_capacity": 120,
+        "daily_offpeak_hours": 8.0,
+        "default_walk_m": 145,
+        "demand_band_kw": 16.0,
+        "fixed_fee": 6,
+        "id": "overnight-shift",
+        "location": [
+          125,
+          35
+        ],
+        "meter_offer_facets": [
+          "time of use",
+          "accessible",
+          "walk-up"
+        ],
+        "meter_offer_group": "central-series",
+        "meter_offer_live_from": 1796013600,
+        "meter_offer_live_until": 1796121600,
+        "meter_offer_publisher": "operations",
+        "meter_offer_terms": [
+          "time of use",
+          "tou"
+        ],
+        "night_share_pct": 50.0,
+        "plan_change_batch": "readings-1",
+        "plan_change_updated_at": 1796099930,
+        "price_notice": "field-log",
+        "requires_interval_meter": true,
+        "residential": true,
+        "samples": [
+          {
+            "at": 1796100080,
+            "received_at": 1796100082,
+            "schema": 2,
+            "value": 3
+          },
+          {
+            "at": 1796099920,
+            "received_at": 1796099940,
+            "schema": 99,
+            "value": 4
+          },
+          {
+            "at": "not a timestamp"
+          }
+        ],
+        "service_contract": "meter_choice-office",
+        "supported_profiles": [
+          "basic",
+          "interval"
+        ],
+        "tariff_caption": "Time Of Use · 错峰夜用档",
+        "tariff_state": "open",
+        "usage_fee": 0.36
+      },
+      {
+        "account_review_days": 6.8,
+        "allows_switch": true,
+        "area": "smart",
+        "commitment_days": 15,
+        "contract_capacity": 120,
+        "daily_offpeak_hours": 8.8,
+        "default_walk_m": 255,
+        "demand_band_kw": 20.2,
+        "fixed_fee": 11,
+        "id": "weekend-flex",
+        "location": [
+          195,
+          65
+        ],
+        "meter_offer_facets": [
+          "time of use",
+          "accessible",
+          "walk-up"
+        ],
+        "meter_offer_group": "central-series",
+        "meter_offer_live_from": 1796013600,
+        "meter_offer_live_until": 1796121600,
+        "meter_offer_publisher": "operations",
+        "meter_offer_terms": [
+          "time of use",
+          "tou"
+        ],
+        "night_share_pct": 52.5,
+        "plan_change_batch": "readings-1",
+        "plan_change_updated_at": 1796099890,
+        "price_notice": "publisher-register",
+        "requires_interval_meter": false,
+        "residential": true,
+        "samples": [
+          {
+            "at": 1796100080,
+            "received_at": 1796100082,
+            "schema": 2,
+            "value": 3
+          },
+          {
+            "at": 1796099920,
+            "received_at": 1796099940,
+            "schema": 99,
+            "value": 4
+          },
+          {
+            "at": "not a timestamp"
+          }
+        ],
+        "service_contract": "meter_choice-satellite",
+        "supported_profiles": [
+          "basic",
+          "interval"
+        ],
+        "tariff_caption": "Time Of Use · 周末分时档",
+        "tariff_state": "open",
+        "usage_fee": 0.21
+      },
+      {
+        "account_review_days": 9.6,
+        "allows_switch": false,
+        "area": "smart",
+        "commitment_days": 0,
+        "contract_capacity": 120,
+        "daily_offpeak_hours": 9.6,
+        "default_walk_m": 365,
+        "demand_band_kw": 24.4,
+        "fixed_fee": 8,
+        "id": "fixed-resident",
+        "location": [
+          265,
+          95
+        ],
+        "meter_offer_facets": [
+          "time of use",
+          "accessible",
+          "walk-up"
+        ],
+        "meter_offer_group": "fixed-resident",
+        "meter_offer_live_from": 1796013600,
+        "meter_offer_live_until": 1796121600,
+        "meter_offer_publisher": "operations",
+        "meter_offer_terms": [
+          "time of use",
+          "tou"
+        ],
+        "night_share_pct": 55.0,
+        "plan_change_batch": "readings-2",
+        "plan_change_updated_at": 1796099850,
+        "price_notice": "field-log",
+        "requires_interval_meter": false,
+        "residential": true,
+        "samples": [
+          {
+            "at": 1796100080,
+            "received_at": 1796100082,
+            "schema": 2,
+            "value": 3
+          },
+          {
+            "at": 1796099920,
+            "received_at": 1796099940,
+            "schema": 99,
+            "value": 4
+          },
+          {
+            "at": "not a timestamp"
+          }
+        ],
+        "service_contract": "meter_choice-office",
+        "supported_profiles": [
+          "basic",
+          "interval"
+        ],
+        "tariff_caption": "Time Of Use · 住宅平稳档",
+        "tariff_state": "open",
+        "usage_fee": 0.49
+      },
+      {
+        "account_review_days": 12.4,
+        "allows_switch": true,
+        "area": "analog",
+        "commitment_days": 10,
+        "contract_capacity": 120,
+        "daily_offpeak_hours": 10.4,
+        "default_walk_m": 475,
+        "demand_band_kw": 28.6,
+        "fixed_fee": 17,
+        "id": "legacy-meter",
+        "location": [
+          335,
+          125
+        ],
+        "meter_offer_facets": [
+          "time of use",
+          "accessible",
+          "walk-up"
+        ],
+        "meter_offer_group": "legacy-meter",
+        "meter_offer_live_from": 1796013600,
+        "meter_offer_live_until": 1796121600,
+        "meter_offer_publisher": "operations",
+        "meter_offer_terms": [
+          "time of use",
+          "tou"
+        ],
+        "night_share_pct": 57.5,
+        "plan_change_batch": "readings-2",
+        "plan_change_updated_at": 1796099810,
+        "price_notice": "publisher-register",
+        "requires_interval_meter": false,
+        "residential": true,
+        "samples": [
+          {
+            "at": 1796100080,
+            "received_at": 1796100082,
+            "schema": 2,
+            "value": 3
+          },
+          {
+            "at": 1796099920,
+            "received_at": 1796099940,
+            "schema": 99,
+            "value": 4
+          },
+          {
+            "at": "not a timestamp"
+          }
+        ],
+        "service_contract": "meter_choice-satellite",
+        "supported_profiles": [
+          "basic",
+          "interval"
+        ],
+        "tariff_caption": "Time Of Use · 机械表基础档",
+        "tariff_state": "open",
+        "usage_fee": 0.5
+      },
+      {
+        "account_review_days": 15.2,
+        "allows_switch": true,
+        "area": "smart",
+        "commitment_days": 30,
+        "contract_capacity": 120,
+        "daily_offpeak_hours": 11.2,
+        "default_walk_m": 585,
+        "demand_band_kw": 32.8,
+        "fixed_fee": 14,
+        "id": "industrial-lot",
+        "location": [
+          405,
+          155
+        ],
+        "meter_offer_facets": [
+          "time of use",
+          "accessible",
+          "walk-up"
+        ],
+        "meter_offer_group": "industrial-lot",
+        "meter_offer_live_from": 1796013600,
+        "meter_offer_live_until": 1796121600,
+        "meter_offer_publisher": "operations",
+        "meter_offer_terms": [
+          "time of use",
+          "tou"
+        ],
+        "night_share_pct": 60.0,
+        "plan_change_batch": "readings-3",
+        "plan_change_updated_at": 1796099770,
+        "price_notice": "field-log",
+        "requires_interval_meter": true,
+        "residential": false,
+        "samples": [
+          {
+            "at": 1796100080,
+            "received_at": 1796100082,
+            "schema": 2,
+            "value": 3
+          },
+          {
+            "at": 1796099920,
+            "received_at": 1796099940,
+            "schema": 99,
+            "value": 4
+          },
+          {
+            "at": "not a timestamp"
+          }
+        ],
+        "service_contract": "meter_choice-office",
+        "supported_profiles": [
+          "basic",
+          "interval"
+        ],
+        "tariff_caption": "Time Of Use · 工业高压档",
+        "tariff_state": "open",
+        "usage_fee": 0.25
+      }
+    ]
+  },
+  "initial": {
+    "base": 0,
+    "operation_id": "initial-catalog",
+    "settings": {
+      "converted_error": 5,
+      "default_profile": "basic",
+      "estimate_handoff_directory": {
+        "default": {
+          "action": "Review the held records before proceeding.",
+          "team": "Metering Desk"
+        }
+      },
+      "estimate_unit": "CNY",
+      "expense_input": "observation",
+      "fallback_error": 12,
+      "fallback_feature": 32,
+      "feature_migrations": {
+        "1": {
+          "multiplier": 0.5,
+          "target": 2
+        }
+      },
+      "feature_schema": 2,
+      "feature_unit": "kWh",
+      "interval_profiles": [
+        "interval"
+      ],
+      "maximum_sample_age": 900,
+      "measurement_units": [
+        "kwh",
+        "wh"
+      ],
+      "meter_coverage": [
+        "smart",
+        "analog"
+      ],
+      "meter_daily_demand_aliases": {
+        "night tariff": "time of use",
+        "off peak": "time of use",
+        "tou": "time of use"
+      },
+      "meter_default": "smart",
+      "minimum_coverage": 0.5,
+      "native_error": 2,
+      "plan_change_sources": [
+        "field-log",
+        "publisher-register"
+      ],
+      "plan_change_stations": [
+        "meter_choice-office",
+        "meter_choice-satellite"
+      ],
+      "recall_limit": 100
+    },
+    "upsert": [
+      {
+        "account_review_days": 4.0,
+        "allows_switch": true,
+        "area": "smart",
+        "commitment_days": 60,
+        "contract_capacity": 120,
+        "daily_offpeak_hours": 8.0,
+        "default_walk_m": 145,
+        "demand_band_kw": 16.0,
+        "fixed_fee": 6,
+        "id": "overnight-shift",
+        "location": [
+          125,
+          35
+        ],
+        "meter_offer_facets": [
+          "time of use",
+          "accessible",
+          "walk-up"
+        ],
+        "meter_offer_group": "central-series",
+        "meter_offer_live_from": 1796013600,
+        "meter_offer_live_until": 1796121600,
+        "meter_offer_publisher": "operations",
+        "meter_offer_terms": [
+          "time of use",
+          "tou"
+        ],
+        "night_share_pct": 50.0,
+        "plan_change_batch": "readings-1",
+        "plan_change_updated_at": 1796099930,
+        "price_notice": "field-log",
+        "requires_interval_meter": true,
+        "residential": true,
+        "samples": [
+          {
+            "at": 1796099760,
+            "received_at": 1796099768,
+            "schema": 1,
+            "value": 36
+          },
+          {
+            "at": 1796100070,
+            "received_at": 1796100072,
+            "schema": 2,
+            "value": 3
+          }
+        ],
+        "service_contract": "meter_choice-office",
+        "supported_profiles": [
+          "basic",
+          "interval"
+        ],
+        "tariff_caption": "Time Of Use · 错峰夜用档",
+        "tariff_state": "open",
+        "usage_fee": 0.36
+      },
+      {
+        "account_review_days": 6.8,
+        "allows_switch": true,
+        "area": "smart",
+        "commitment_days": 15,
+        "contract_capacity": 120,
+        "daily_offpeak_hours": 8.8,
+        "default_walk_m": 255,
+        "demand_band_kw": 20.2,
+        "fixed_fee": 11,
+        "id": "weekend-flex",
+        "location": [
+          195,
+          65
+        ],
+        "meter_offer_facets": [
+          "time of use",
+          "accessible",
+          "walk-up"
+        ],
+        "meter_offer_group": "central-series",
+        "meter_offer_live_from": 1796013600,
+        "meter_offer_live_until": 1796121600,
+        "meter_offer_publisher": "operations",
+        "meter_offer_terms": [
+          "time of use",
+          "tou"
+        ],
+        "night_share_pct": 52.5,
+        "plan_change_batch": "readings-1",
+        "plan_change_updated_at": 1796099890,
+        "price_notice": "publisher-register",
+        "requires_interval_meter": false,
+        "residential": true,
+        "samples": [
+          {
+            "at": 1796099760,
+            "received_at": 1796099768,
+            "schema": 2,
+            "value": 41
+          },
+          {
+            "at": 1796100070,
+            "received_at": 1796100072,
+            "schema": 2,
+            "value": 3
+          }
+        ],
+        "service_contract": "meter_choice-satellite",
+        "supported_profiles": [
+          "basic",
+          "interval"
+        ],
+        "tariff_caption": "Time Of Use · 周末分时档",
+        "tariff_state": "open",
+        "usage_fee": 0.21
+      },
+      {
+        "account_review_days": 9.6,
+        "allows_switch": false,
+        "area": "smart",
+        "commitment_days": 0,
+        "contract_capacity": 120,
+        "daily_offpeak_hours": 9.6,
+        "default_walk_m": 365,
+        "demand_band_kw": 24.4,
+        "fixed_fee": 8,
+        "id": "fixed-resident",
+        "location": [
+          265,
+          95
+        ],
+        "meter_offer_facets": [
+          "time of use",
+          "accessible",
+          "walk-up"
+        ],
+        "meter_offer_group": "fixed-resident",
+        "meter_offer_live_from": 1796013600,
+        "meter_offer_live_until": 1796121600,
+        "meter_offer_publisher": "operations",
+        "meter_offer_terms": [
+          "time of use",
+          "tou"
+        ],
+        "night_share_pct": 55.0,
+        "plan_change_batch": "readings-2",
+        "plan_change_updated_at": 1796099850,
+        "price_notice": "field-log",
+        "requires_interval_meter": false,
+        "residential": true,
+        "samples": [
+          {
+            "at": 1796099760,
+            "received_at": 1796099768,
+            "schema": 2,
+            "value": 46
+          },
+          {
+            "at": 1796100070,
+            "received_at": 1796100072,
+            "schema": 2,
+            "value": 3
+          }
+        ],
+        "service_contract": "meter_choice-office",
+        "supported_profiles": [
+          "basic",
+          "interval"
+        ],
+        "tariff_caption": "Time Of Use · 住宅平稳档",
+        "tariff_state": "open",
+        "usage_fee": 0.49
+      },
+      {
+        "account_review_days": 12.4,
+        "allows_switch": true,
+        "area": "analog",
+        "commitment_days": 10,
+        "contract_capacity": 120,
+        "daily_offpeak_hours": 10.4,
+        "default_walk_m": 475,
+        "demand_band_kw": 28.6,
+        "fixed_fee": 17,
+        "id": "legacy-meter",
+        "location": [
+          335,
+          125
+        ],
+        "meter_offer_facets": [
+          "time of use",
+          "accessible",
+          "walk-up"
+        ],
+        "meter_offer_group": "legacy-meter",
+        "meter_offer_live_from": 1796013600,
+        "meter_offer_live_until": 1796121600,
+        "meter_offer_publisher": "operations",
+        "meter_offer_terms": [
+          "time of use",
+          "tou"
+        ],
+        "night_share_pct": 57.5,
+        "plan_change_batch": "readings-2",
+        "plan_change_updated_at": 1796099810,
+        "price_notice": "publisher-register",
+        "requires_interval_meter": false,
+        "residential": true,
+        "samples": [
+          {
+            "at": 1796099760,
+            "received_at": 1796099768,
+            "schema": 2,
+            "value": 51
+          },
+          {
+            "at": 1796100070,
+            "received_at": 1796100072,
+            "schema": 2,
+            "value": 3
+          }
+        ],
+        "service_contract": "meter_choice-satellite",
+        "supported_profiles": [
+          "basic",
+          "interval"
+        ],
+        "tariff_caption": "Time Of Use · 机械表基础档",
+        "tariff_state": "open",
+        "usage_fee": 0.5
+      },
+      {
+        "account_review_days": 15.2,
+        "allows_switch": true,
+        "area": "smart",
+        "commitment_days": 30,
+        "contract_capacity": 120,
+        "daily_offpeak_hours": 11.2,
+        "default_walk_m": 585,
+        "demand_band_kw": 32.8,
+        "fixed_fee": 14,
+        "id": "industrial-lot",
+        "location": [
+          405,
+          155
+        ],
+        "meter_offer_facets": [
+          "time of use",
+          "accessible",
+          "walk-up"
+        ],
+        "meter_offer_group": "industrial-lot",
+        "meter_offer_live_from": 1796013600,
+        "meter_offer_live_until": 1796121600,
+        "meter_offer_publisher": "operations",
+        "meter_offer_terms": [
+          "time of use",
+          "tou"
+        ],
+        "night_share_pct": 60.0,
+        "plan_change_batch": "readings-3",
+        "plan_change_updated_at": 1796099770,
+        "price_notice": "field-log",
+        "requires_interval_meter": true,
+        "residential": false,
+        "samples": [
+          {
+            "at": 1796099760,
+            "received_at": 1796099768,
+            "schema": 2,
+            "value": "unreadable"
+          },
+          {
+            "at": 1796100070,
+            "received_at": 1796100072,
+            "schema": 2,
+            "value": 3
+          }
+        ],
+        "service_contract": "meter_choice-office",
+        "supported_profiles": [
+          "basic",
+          "interval"
+        ],
+        "tariff_caption": "Time Of Use · 工业高压档",
+        "tariff_state": "open",
+        "usage_fee": 0.25
+      }
+    ]
+  },
+  "request": {
+    "at": 1796100000,
+    "limit": 6,
+    "options": {
+      "meter": "smart",
+      "profile": "interval"
+    },
+    "query": "tou"
+  }
+}
